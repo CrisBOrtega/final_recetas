@@ -46,7 +46,9 @@ export class CategoriasService {
     })){
         return {
           success : true,
-          data: await this.servicio.categoria.findFirst()
+          data: await this.servicio.categoria.findFirst({
+              where: {id}
+          })
         }
     }else{
       throw new HttpException({

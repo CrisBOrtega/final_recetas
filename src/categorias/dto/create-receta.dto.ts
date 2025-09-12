@@ -1,27 +1,18 @@
-import { IsAlpha, IsDate, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import {IsAlpha, IsDate, IsNotEmpty, IsOptional, IsString, MinLength} from 'class-validator';
 import { Type } from 'class-transformer';
 
-export class CreateCategoriaDto {
+export class CreateRecetaDto {
 
   @IsNotEmpty({message: "nombre debe estar presente"})
   nombre: string
 
-
   @IsNotEmpty({ message: "tiempo debe estar presente"})
-  tiempo :  String
+  tiempo :  string
 
   @IsNotEmpty({ message: "tiempo debe estar presente"})
   @MinLength(10)
-  descripcion:  String
+  descripcion:  string
 
-  @Type(() => Date)
-  @IsDate({ message: 'La fecha debe estar en formato YYYY-MM-DD' })
-  @IsNotEmpty({ message: "fecha debe estar presete"})
-  fecha  :      Date
-
-
-  @IsNotEmpty()
-  foto  :       String
 
   @IsNotEmpty({ message: "categoria id no debe estar vacio"})
   categoria_id : number
