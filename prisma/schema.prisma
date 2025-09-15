@@ -31,3 +31,19 @@ model receta {
   categoria_id Int
   categoria    categoria @relation(fields: [categoria_id], references: [id])
 }
+
+model estado {
+  id       Int       @id @default(autoincrement())
+  nombre   String
+  usuarios usuario[]
+}
+
+model usuario {
+  id        Int    @id @default(autoincrement())
+  nombre    String
+  correo    String @unique
+  password  String
+  token     String
+  estado_id Int    @default(2)
+  estado    estado @relation(fields: [estado_id], references: [id])
+}
